@@ -1,0 +1,10 @@
+#!name=微博 详情去广告
+#!desc=自用，微博接口更新，用于去除微博详情、评论、转发的广告
+#!author=RuCu6[https://github.com/RuCu6], zmqcherish[https://github.com/zmqcherish], 可莉[https://github.com/luestr]
+#!category=去广告
+
+[Script]
+微博详情 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/statuses\/container_detail(?:_comment|_forward)?, script-path=https://raw.githubusercontent.com/chouchoui/SurgeModule/refs/heads/main/src/weibo/weibo.detail.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% *.weibo.cn, *.weibo.com, weibo.com
