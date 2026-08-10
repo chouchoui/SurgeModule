@@ -14,7 +14,12 @@ if (Array.isArray(data.items)) {
       typeSet.has(item.card_type)
   );
   data.items.forEach((item) => {
-    item.uri = item.uri.replace("bilibili://story/", "bilibili://video/");
+    if (item.goto === "vertical_av") {
+      item.goto = "av";
+    }
+    if (typeof item.uri === "string") {
+      item.uri = item.uri.replace("bilibili://story/", "bilibili://video/");
+    }
   });
 }
 body.data = data;
